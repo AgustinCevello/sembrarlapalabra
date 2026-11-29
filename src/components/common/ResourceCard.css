@@ -85,6 +85,12 @@
   height: 24px;
 }
 
+.resource-card-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
 .resource-card:hover .resource-card-icon {
   background: var(--gradient-brand);
   color: var(--white);

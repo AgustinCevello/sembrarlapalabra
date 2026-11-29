@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { LuFileText, LuEye, LuDownload } from 'react-icons/lu';
+import { LuEye, LuDownload } from 'react-icons/lu';
 import Modal from './Modal';
 import Button from './Button';
 import { getDrivePreviewUrl, getDriveDownloadUrl } from '../../utils/driveHelpers';
+import { esImagen } from '../../lib/iconos';
+import Icono from './Icono';
 import './ResourceCard.css';
 
 const VersionSelector = ({ archivos, selected, onSelect, className = '' }) => (
@@ -24,7 +26,10 @@ const VersionSelector = ({ archivos, selected, onSelect, className = '' }) => (
   </div>
 );
 
-const ResourceCard = ({ titulo, descripcion, fileId, archivos, imagen, icon: Icon = LuFileText, index = 0 }) => {
+// `icono` viene de la base: una clave de lib/iconos.js o la URL de una imagen.
+// `icon` (un componente) sigue sirviendo para tarjetas armadas a mano.
+const ResourceCard = ({ titulo, descripcion, fileId, archivos, imagen, icono, icon: Icon, index = 0 }) => {
+
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const tieneMultiples = archivos && archivos.length > 0;
@@ -46,7 +51,13 @@ const ResourceCard = ({ titulo, descripcion, fileId, archivos, imagen, icon: Ico
         <div className="resource-card-content">
           <div className="resource-card-top">
             <span className="resource-card-icon">
-              {Icon && <Icon aria-hidden="true" />}
+              {esImagen(icono) ? (
+                <img src={icono} alt="" loading="lazy" />
+              ) : Icon ? (
+                <Icon aria-hidden="true" />
+              ) : (
+                <Icono nombre={icono} aria-hidden="true" />
+              )}
             </span>
             <span className="resource-card-tag">
               {tieneMultiples ? `${archivos.length} versiones` : 'PDF'}

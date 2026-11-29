@@ -4,8 +4,11 @@ import { useEffect } from 'react';
  * Activa la animación de aparición para todos los elementos `.reveal`.
  * Usa un único IntersectionObserver (liviano) y deja de observar
  * cada elemento una vez que se mostró.
+ *
+ * `version` vuelve a buscar elementos cuando cambia (por ejemplo, cuando
+ * llega contenido nuevo y aparecen tarjetas que no estaban).
  */
-const useReveal = () => {
+const useReveal = (version) => {
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal:not(.is-visible)');
 
@@ -28,7 +31,7 @@ const useReveal = () => {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [version]);
 };
 
 export default useReveal;

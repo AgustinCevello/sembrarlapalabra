@@ -4,10 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/fetch-content.js",
     "dev": "vite",
+    "prebuild": "node scripts/fetch-content.js",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "contenido": "node scripts/fetch-content.js",
+    "contenido:respaldo": "node scripts/fetch-content.js --actualizar-respaldo",
+    "keepalive": "node scripts/keepalive.js"
   },
   "dependencies": {
     "react": "^19.2.0",

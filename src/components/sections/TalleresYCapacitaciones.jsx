@@ -4,7 +4,7 @@ import { FaInstagram } from 'react-icons/fa6';
 import Button from '../common/Button';
 import Modal from '../common/Modal';
 import SectionHeader from '../common/SectionHeader';
-import { ninosData } from '../../data/ninosData';
+import { useContenido } from '../../hooks/useContenido';
 import { contactData } from '../../data/contactData';
 import './TalleresYCapacitaciones.css';
 
@@ -52,7 +52,7 @@ const TallerCard = ({ item, index, onSolicitar }) => {
 
 const TalleresYCapacitaciones = () => {
   const [modalContent, setModalContent] = useState(null);
-  const items = [...ninosData.talleres, ...ninosData.capacitaciones];
+  const items = useContenido().talleres;
 
   return (
     <section className="talleres-capacitaciones-section" id="talleres">

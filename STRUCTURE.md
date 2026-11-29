@@ -60,7 +60,7 @@ El código fuente está organizado siguiendo el principio de separación por res
 ## 4. Patrones de Construcción y Decisiones de Diseño
 
 - **Gestión de Estado:** La página utiliza principalmente estado local (`useState`) para la apertura de menús desplegables en el Navbar y la visualización de modales. No requiere gestores de estado globales complejos (como Redux o Zustand) al ser una Landing Page.
-- **Separación de Contenido (Data-Driven):** Todo el contenido de la web (títulos, descripciones de libros, enlaces) está extraído en la carpeta `src/data/`. Esto permite modificar el contenido del sitio web (por ejemplo, agregar un nuevo libro o taller) sin tocar la lógica de los componentes de React (`.jsx`).
+- **Separación de Contenido (Data-Driven):** Los libros, los recursos de Google Drive y los talleres viven en Supabase y se editan desde el panel (`admin/`). Ver `SUPABASE.md`. Los textos fijos (contacto, versículo, libro destacado de Inclusión) siguen en `src/data/`.
 - **Arquitectura de UI (CSS):** Los estilos están separados en módulos o archivos por cada componente (Ej: `Navbar.css`, `Hero.css`). Las directrices de diseño generales, la paleta de colores (`--primary-color`, `--secondary-color`) y la tipografía están centralizadas en `src/styles/index.css`.
 - **Efectos y Ciclos de Vida:** El proyecto usa `useEffect` en la barra de navegación para escuchar eventos de `scroll` de ventana e `IntersectionObserver` para lograr un control fino sobre el resaltado dinámico de las secciones al desplazarse.
 - **Imágenes:** Se prioriza el uso de formato ligero como `.webp` y URLs estáticas alojadas o convertidas localmente.
@@ -73,3 +73,13 @@ Esta estructura está lista para ser leída por un agente o desarrollador y ser 
 - **Metadatos:** título, descripción, canonical (`https://sembrarlapalabra.com.ar/`), Open Graph/Twitter y datos estructurados JSON-LD (`WebSite` + `Organization`) en `index.html`.
 - **Archivos públicos:** `robots.txt`, `sitemap.xml` (actualizar `lastmod` al publicar cambios grandes), `favicon.ico`, íconos PNG, `apple-touch-icon.png`, `logo-512.png` y `og-image.jpg` (1200×630).
 - **Enlaces:** la navegación usa `<a href="#seccion">` (rastreables) y las descargas de PDF son enlaces reales a Google Drive.
+
+## 6. Contenido administrable (Supabase)
+
+- `src/lib/contenido.js`: pide las tablas `libros`, `recursos` y `talleres` y las organiza para las secciones. No depende de Vite: también lo usan los scripts de Node.
+- `src/hooks/useContenido.js`: arranca con la copia del build (`src/data/contenido.json`, generada por `scripts/fetch-content.js`) y después pide lo último a Supabase en el navegador.
+- `src/data/contenido.base.json`: respaldo para cuando Supabase no está configurado o no responde.
+- `src/lib/iconos.js`: íconos elegibles desde el panel. La base guarda la clave, o la URL de una imagen.
+- `supabase/schema.sql` y `supabase/seed.sql`: tablas, permisos (RLS), Storage, keep-alive y carga inicial.
+- `admin/`: panel de administración. Es otra app de Vite, con login de Supabase, y se publica como otro Static Site en Render.
+- `.github/workflows/supabase-keepalive.yml` y `scripts/keepalive.js`: escriben en Supabase dos veces por semana para que el proyecto gratis no se pause.

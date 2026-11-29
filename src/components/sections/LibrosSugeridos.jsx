@@ -1,10 +1,12 @@
 import { LuLibrary, LuStar, LuBookMarked } from 'react-icons/lu';
 import BookCard from '../common/BookCard';
 import SectionHeader from '../common/SectionHeader';
-import { librosDestacados, otrosLibros } from '../../data/librosData';
+import { useContenido } from '../../hooks/useContenido';
 import './LibrosSugeridos.css';
 
 const LibrosSugeridos = () => {
+  const { destacados: librosDestacados, otros: otrosLibros } = useContenido().libros;
+
   return (
     <section className="libros-section" id="libros">
       <div className="container">

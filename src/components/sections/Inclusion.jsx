@@ -6,32 +6,18 @@ import {
   LuQuote,
   LuPenLine,
   LuFiles,
-  LuTrafficCone,
-  LuBrain,
-  LuImage,
-  LuLink,
-  LuCalendarDays,
-  LuPalette,
 } from 'react-icons/lu';
 import ResourceCard from '../common/ResourceCard';
 import Button from '../common/Button';
 import SectionHeader from '../common/SectionHeader';
-import { inclusionData, recursosInclusionData } from '../../data/inclusionData';
+import { inclusionData } from '../../data/inclusionData';
+import { useContenido } from '../../hooks/useContenido';
 import { getDrivePreviewUrl } from '../../utils/driveHelpers';
 import './Inclusion.css';
 
-// Ícono representativo para cada recurso (por id)
-const RECURSO_ICONS = {
-  1: LuTrafficCone,
-  2: LuBrain,
-  3: LuImage,
-  4: LuLink,
-  5: LuCalendarDays,
-  6: LuPalette,
-};
-
 const Inclusion = () => {
   const { libro } = inclusionData;
+  const recursosInclusionData = useContenido().recursos.inclusion;
 
   return (
     <section className="inclusion-section" id="inclusion">
@@ -115,7 +101,7 @@ const Inclusion = () => {
               <ResourceCard
                 key={recurso.id}
                 index={i}
-                icon={RECURSO_ICONS[recurso.id]}
+                icono={recurso.icono}
                 titulo={recurso.titulo}
                 descripcion={recurso.descripcion}
                 fileId={recurso.fileId}

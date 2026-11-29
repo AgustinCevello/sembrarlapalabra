@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+
+# Se genera antes de dev/build desde Supabase (ver scripts/fetch-content.js)
+src/data/contenido.json
 
 # Editor directories and files
 .vscode/*

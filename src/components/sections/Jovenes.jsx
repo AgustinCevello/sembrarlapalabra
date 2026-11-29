@@ -5,34 +5,23 @@ import {
   LuMegaphone,
   LuEye,
   LuDownload,
-  LuSparkles,
-  LuCrown,
-  LuKey,
-  LuFish,
-  LuShield,
-  LuSmartphone,
 } from 'react-icons/lu';
 import ResourceCard from '../common/ResourceCard';
 import Modal from '../common/Modal';
 import Button from '../common/Button';
 import SectionHeader from '../common/SectionHeader';
 import { jovenesData } from '../../data/jovenesData';
+import { useContenido } from '../../hooks/useContenido';
+import { esImagen } from '../../lib/iconos';
+import Icono from '../common/Icono';
 import { getDrivePreviewUrl, getDriveDownloadUrl } from '../../utils/driveHelpers';
 import './Jovenes.css';
 
-// Ícono representativo para cada clase (por id)
-const PERSONAJE_ICONS = {
-  1: LuCrown, // Uzías
-  2: LuKey, // José
-  3: LuFish, // Pedro
-  4: LuShield, // Daniel
-  5: LuSparkles, // Santidad
-  6: LuSmartphone, // Redes
-};
-
 const Jovenes = () => {
   const [selectedTema, setSelectedTema] = useState(null);
-  const { versiculo, personajesBiblicos, problematicasActuales } = jovenesData;
+  const { versiculo, problematicasActuales: textosProblematicas } = jovenesData;
+  const { jovenes: personajesBiblicos, problematicas } = useContenido().recursos;
+  const problematicasActuales = { ...textosProblematicas, temas: problematicas };
 
   return (
     <section className="jovenes-section" id="jovenes">
@@ -72,8 +61,8 @@ const Jovenes = () => {
               <ResourceCard
                 key={personaje.id}
                 index={i}
-                icon={PERSONAJE_ICONS[personaje.id]}
-                titulo={personaje.nombre}
+                icono={personaje.icono}
+                titulo={personaje.titulo}
                 descripcion={personaje.descripcion}
                 fileId={personaje.fileId}
                 archivos={personaje.archivos}
@@ -105,14 +94,14 @@ const Jovenes = () => {
                 style={{ '--reveal-delay': `${(i % 2) * 0.08}s` }}
               >
                 <span className="problematica-icon-wrapper">
-                  {typeof tema.icono === 'string' ? (
+                  {esImagen(tema.icono) ? (
                     <img src={tema.icono} alt="" className="problematica-icon-img" loading="lazy" />
                   ) : (
-                    <tema.icono className="problematica-icon-svg" aria-hidden="true" />
+                    <Icono nombre={tema.icono} className="problematica-icon-svg" aria-hidden="true" />
                   )}
                 </span>
 
-                <h4 className="problematica-nombre">{tema.nombre}</h4>
+                <h4 className="problematica-nombre">{tema.titulo}</h4>
 
                 <div className="problematica-actions">
                   <Button variant="primary" size="sm" icon={LuEye} onClick={() => setSelectedTema(tema)}>
@@ -123,7 +112,7 @@ const Jovenes = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="icon-btn"
-                    aria-label={`Descargar ${tema.nombre} en PDF`}
+                    aria-label={`Descargar ${tema.titulo} en PDF`}
                     title="Descargar PDF"
                   >
                     <LuDownload aria-hidden="true" />
@@ -139,7 +128,7 @@ const Jovenes = () => {
       <Modal
         isOpen={Boolean(selectedTema)}
         onClose={() => setSelectedTema(null)}
-        title={selectedTema?.nombre}
+        title={selectedTema?.titulo}
         footer={
           selectedTema && (
             <Button variant="primary" icon={LuDownload} href={getDriveDownloadUrl(selectedTema.fileId)}>
@@ -149,7 +138,7 @@ const Jovenes = () => {
         }
       >
         {selectedTema && (
-          <iframe src={getDrivePreviewUrl(selectedTema.fileId)} title={selectedTema.nombre} allow="autoplay" />
+          <iframe src={getDrivePreviewUrl(selectedTema.fileId)} title={selectedTema.titulo} allow="autoplay" />
         )}
       </Modal>
     </section>

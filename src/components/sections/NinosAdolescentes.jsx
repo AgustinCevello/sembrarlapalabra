@@ -1,10 +1,12 @@
 import { LuSmile, LuBookHeart } from 'react-icons/lu';
 import BookCard from '../common/BookCard';
 import SectionHeader from '../common/SectionHeader';
-import { ninosData } from '../../data/ninosData';
+import { useContenido } from '../../hooks/useContenido';
 import './NinosAdolescentes.css';
 
 const NinosAdolescentes = () => {
+  const libros = useContenido().libros.ninos;
+
   return (
     <section className="ninos-section" id="ninos-adolescentes">
       <div className="container">
@@ -26,13 +28,13 @@ const NinosAdolescentes = () => {
           </div>
 
           <div className="libros-grid">
-            {ninosData.libros.map((libro, i) => (
+            {libros.map((libro, i) => (
               <BookCard
                 key={libro.id}
                 index={i}
                 titulo={libro.titulo}
                 tapa={libro.tapa}
-                descripcion={libro.resena}
+                descripcion={libro.descripcion}
                 mercadoLibreUrl={libro.mercadoLibreUrl}
               />
             ))}

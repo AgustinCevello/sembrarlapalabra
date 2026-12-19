@@ -77,7 +77,6 @@
   border-radius: 14px;
   background: var(--rose-50);
   color: var(--rose-600);
-  transition: transform 0.45s var(--ease-spring), background-color var(--transition-normal), color var(--transition-normal);
 }
 
 .resource-card-icon svg {
@@ -89,12 +88,6 @@
   width: 32px;
   height: 32px;
   object-fit: contain;
-}
-
-.resource-card:hover .resource-card-icon {
-  background: var(--gradient-brand);
-  color: var(--white);
-  transform: rotate(-6deg) scale(1.06);
 }
 
 .resource-card-tag {

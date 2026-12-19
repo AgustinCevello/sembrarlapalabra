@@ -1,5 +1,4 @@
 import {
-  LuHeartHandshake,
   LuBookOpen,
   LuShoppingBag,
   LuPlay,
@@ -22,8 +21,6 @@ const Inclusion = () => {
     <section className="inclusion-section" id="inclusion">
       <div className="container">
         <SectionHeader
-          icon={LuHeartHandshake}
-          eyebrow="Enseñanza para todos"
           title="Inclusión"
           intro="Herramientas para que cada niño pueda participar, comprender y crecer en la fe dentro de la clase bíblica."
         />

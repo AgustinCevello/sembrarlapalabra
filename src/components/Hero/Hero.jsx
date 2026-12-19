@@ -1,4 +1,4 @@
-import { LuMessageCircleHeart, LuArrowRight, LuSprout, LuChevronDown } from 'react-icons/lu';
+import { LuMessageCircleHeart, LuArrowRight, LuChevronDown } from 'react-icons/lu';
 import useScrollTo from '../../hooks/useScrollTo';
 import HeroImg from '../../assets/images/Variado/BannerHeroSection.webp';
 import './Hero.css';
@@ -27,11 +27,6 @@ const Hero = () => {
       <div className="hero-overlay" aria-hidden="true" />
 
       <div className="hero-content">
-        <span className="hero-badge">
-          <LuSprout aria-hidden="true" />
-          Recursos para la enseñanza bíblica
-        </span>
-
         <h1 className="hero-title">
           Sembrar <em>la</em> Palabra
         </h1>

@@ -9,8 +9,13 @@ export const esPropio = (doc) => Boolean(doc?.url);
 /** Identifica al documento (para comparar y como key de React). */
 export const claveDe = (doc) => doc.url || doc.fileId;
 
-/** Lo que se muestra dentro de la ventana "Ver documento". */
-export const verUrl = (doc) => doc.url || `https://drive.google.com/file/d/${doc.fileId}/preview`;
+/**
+ * Lo que se muestra dentro de la ventana "Ver documento".
+ * A los PDF propios se les ocultan la barra y las miniaturas del visor del
+ * navegador, y se ajustan al ancho: se ven como la vista previa de Drive.
+ */
+export const verUrl = (doc) =>
+  doc.url ? `${doc.url}#toolbar=0&navpanes=0&view=FitH` : `https://drive.google.com/file/d/${doc.fileId}/preview`;
 
 /** Props del enlace "Descargar": los PDF propios se guardan con el título como nombre. */
 export const descargaProps = (doc, titulo) =>

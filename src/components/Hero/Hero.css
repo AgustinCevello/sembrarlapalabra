@@ -66,29 +66,6 @@
   }
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--white);
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: var(--radius-pill);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
-.hero-badge svg {
-  width: 16px;
-  height: 16px;
-  color: #f7cf7a;
-}
-
 .hero-title {
   font-family: var(--font-heading);
   font-size: clamp(2.75rem, 8vw, 5.5rem);
@@ -289,11 +266,6 @@
 
   .hero-bg {
     object-position: 50% 40%;
-  }
-
-  .hero-badge {
-    font-size: 0.75rem;
-    margin-bottom: 1.15rem;
   }
 
   .hero-buttons {

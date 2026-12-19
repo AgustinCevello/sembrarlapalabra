@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LuPresentation, LuFileText, LuSend, LuMail, LuArrowUpRight, LuGraduationCap, LuUsers } from 'react-icons/lu';
+import { LuFileText, LuSend, LuMail, LuArrowUpRight, LuGraduationCap, LuUsers } from 'react-icons/lu';
 import { FaInstagram } from 'react-icons/fa6';
 import Button from '../common/Button';
 import Modal from '../common/Modal';
@@ -58,8 +58,6 @@ const TalleresYCapacitaciones = () => {
     <section className="talleres-capacitaciones-section" id="talleres">
       <div className="container">
         <SectionHeader
-          icon={LuPresentation}
-          eyebrow="Formación presencial"
           title="Talleres y Capacitaciones"
           intro="Espacios prácticos para iglesias, líderes, maestros y familias. Podés solicitarlos para tu comunidad."
         />

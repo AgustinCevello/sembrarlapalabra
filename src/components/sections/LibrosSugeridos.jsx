@@ -1,4 +1,4 @@
-import { LuLibrary, LuStar, LuBookMarked } from 'react-icons/lu';
+import { LuStar, LuBookMarked } from 'react-icons/lu';
 import BookCard from '../common/BookCard';
 import SectionHeader from '../common/SectionHeader';
 import { useContenido } from '../../hooks/useContenido';
@@ -11,8 +11,6 @@ const LibrosSugeridos = () => {
     <section className="libros-section" id="libros">
       <div className="container">
         <SectionHeader
-          icon={LuLibrary}
-          eyebrow="Biblioteca"
           title="Libros Sugeridos"
           intro="Una selección cuidadosa de recursos bibliográficos para fortalecer la enseñanza bíblica y el acompañamiento de niños, adolescentes y jóvenes."
         />

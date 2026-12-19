@@ -61,7 +61,6 @@
   height: 54px;
   border-radius: 16px;
   color: var(--white);
-  transition: transform 0.45s var(--ease-spring);
 }
 
 .contacto-link-icon svg {
@@ -75,10 +74,6 @@
 
 .contacto-link-icon.is-ig {
   background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
-}
-
-.contacto-link:hover .contacto-link-icon {
-  transform: rotate(-8deg) scale(1.06);
 }
 
 .contacto-link-text {

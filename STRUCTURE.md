@@ -78,9 +78,9 @@ Esta estructura está lista para ser leída por un agente o desarrollador y ser 
 
 El panel de edición es **otro proyecto** (repo privado `sembrarlapalabra-admin`, en Netlify). Ahí están también el esquema de la base (`supabase/`), el keep-alive y la guía de puesta en marcha. Este repo solo **lee** el contenido, y únicamente durante el build:
 
-- `scripts/fetch-content.js` (corre antes de `dev` y `build`): baja las tablas `libros`, `recursos` y `talleres` a `src/data/contenido.json`. Las imágenes subidas desde el panel se copian a `public/img/panel/`, así la página no tiene URLs de Supabase.
+- `scripts/fetch-content.js` (corre antes de `dev` y `build`): baja lo publicado (función `contenido_publicado()` de Supabase) a `src/data/contenido.json`. Las imágenes subidas desde el panel se copian a `public/img/panel/`, así la página no tiene URLs de Supabase.
 - `scripts/supabase.js`: la consulta a Supabase. Solo la usa Node. Las variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` no llevan el prefijo `VITE_`, así que nunca llegan al JavaScript del navegador.
 - `src/lib/contenido.js` y `src/hooks/useContenido.js`: organizan esos datos para las secciones. **El navegador no consulta la base.**
 - `src/data/contenido.base.json`: respaldo para cuando Supabase no está configurado o no responde (`npm run contenido:respaldo` lo actualiza; commiteá también `public/img/panel/`).
 - `src/lib/iconos.js`: íconos elegibles desde el panel. La base guarda la clave, o la URL de una imagen.
-- Al guardar en el panel, Supabase llama al Deploy Hook de Render y el sitio se reconstruye solo (2 o 3 minutos).
+- Lo que se guarda en el panel queda como borrador. Recién cuando se toca **Publicar en el sitio**, Supabase guarda una foto del contenido (tabla `publicaciones`) y llama al Deploy Hook de Render. El build lee esa foto con la función `contenido_publicado()` (solo filas visibles), así los borradores nunca llegan al sitio.

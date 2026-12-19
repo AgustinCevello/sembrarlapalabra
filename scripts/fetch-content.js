@@ -95,11 +95,16 @@ async function localizarImagenes(filasPorTabla) {
 let contenido;
 if (url && key) {
   try {
-    const filas = await pedirContenido({ url, key });
-    const imagenes = await localizarImagenes(filas);
-    contenido = { origen: 'supabase', generado: new Date().toISOString(), ...filas };
-    console.log(`✓ Contenido desde Supabase: ${resumen(contenido)}`);
-    if (imagenes) console.log(`  ${imagenes} imágenes del panel copiadas a public/img/panel/`);
+    const publicado = await pedirContenido({ url, key });
+    if (!publicado) {
+      console.warn('⚠ Supabase todavía no tiene ninguna publicación. Uso la copia de respaldo.');
+    } else {
+      const { publicado: fecha, ...filas } = publicado;
+      const imagenes = await localizarImagenes(filas);
+      contenido = { origen: 'supabase', generado: new Date().toISOString(), publicado: fecha, ...filas };
+      console.log(`✓ Contenido publicado desde Supabase (${fecha}): ${resumen(contenido)}`);
+      if (imagenes) console.log(`  ${imagenes} imágenes del panel copiadas a public/img/panel/`);
+    }
   } catch (error) {
     if (error.message.startsWith('No se pudo descargar')) {
       console.error(`✗ ${error.message}`);
@@ -123,7 +128,7 @@ if (actualizarRespaldo) {
     console.error('✗ No se actualizó el respaldo: no hubo datos de Supabase.');
     process.exit(1);
   }
-  const { generado: _generado, ...sinFecha } = contenido;
+  const { generado: _generado, publicado: _publicado, ...sinFecha } = contenido;
   await writeFile(respaldo, `${JSON.stringify({ ...sinFecha, origen: 'respaldo' }, null, 2)}\n`);
   console.log('✓ Respaldo actualizado: src/data/contenido.base.json');
   console.log('  Commiteá también public/img/panel/ para que el respaldo tenga sus imágenes.');

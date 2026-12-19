@@ -11,8 +11,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "contenido": "node scripts/fetch-content.js",
-    "contenido:respaldo": "node scripts/fetch-content.js --actualizar-respaldo",
-    "keepalive": "node scripts/keepalive.js"
+    "contenido:respaldo": "node scripts/fetch-content.js --actualizar-respaldo"
   },
   "dependencies": {
     "react": "^19.2.0",

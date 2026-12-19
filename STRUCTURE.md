@@ -43,7 +43,7 @@ El código fuente está organizado siguiendo el principio de separación por res
 │   │   └── sections/       # Componentes de grandes secciones de la página: 
 │   │                       # Contacto, Inclusion, Jovenes, LibrosSugeridos, NinosAdolescentes, TalleresYCapacitaciones
 │   ├── data/               # Archivos de datos estáticos (Fake Backend/JSON):
-│   │                       # contactData.js, inclusionData.js, jovenesData.js, librosData.js, ninosData.js
+│   │                       # contactData.js, jovenesData.js, contenido.base.json (respaldo del contenido de Supabase)
 │   ├── hooks/              # Custom Hooks de React: useScrollTo.js (para la navegación fluida)
 │   ├── styles/             # Variables globales y resets de CSS: index.css
 │   ├── utils/              # Funciones utilitarias: driveHelpers.js
@@ -60,7 +60,7 @@ El código fuente está organizado siguiendo el principio de separación por res
 ## 4. Patrones de Construcción y Decisiones de Diseño
 
 - **Gestión de Estado:** La página utiliza principalmente estado local (`useState`) para la apertura de menús desplegables en el Navbar y la visualización de modales. No requiere gestores de estado globales complejos (como Redux o Zustand) al ser una Landing Page.
-- **Separación de Contenido (Data-Driven):** Los libros, los recursos de Google Drive y los talleres viven en Supabase y se editan desde el panel (`admin/`). Ver `SUPABASE.md`. Los textos fijos (contacto, versículo, libro destacado de Inclusión) siguen en `src/data/`.
+- **Separación de Contenido (Data-Driven):** Los libros (incluido el libro destacado de Inclusión), los recursos de Google Drive y los talleres viven en Supabase y se editan desde el panel, que es un proyecto aparte (repo privado `sembrarlapalabra-admin`, publicado en Netlify). Los textos fijos (contacto, versículo) siguen en `src/data/`.
 - **Arquitectura de UI (CSS):** Los estilos están separados en módulos o archivos por cada componente (Ej: `Navbar.css`, `Hero.css`). Las directrices de diseño generales, la paleta de colores (`--primary-color`, `--secondary-color`) y la tipografía están centralizadas en `src/styles/index.css`.
 - **Efectos y Ciclos de Vida:** El proyecto usa `useEffect` en la barra de navegación para escuchar eventos de `scroll` de ventana e `IntersectionObserver` para lograr un control fino sobre el resaltado dinámico de las secciones al desplazarse.
 - **Imágenes:** Se prioriza el uso de formato ligero como `.webp` y URLs estáticas alojadas o convertidas localmente.
@@ -76,10 +76,11 @@ Esta estructura está lista para ser leída por un agente o desarrollador y ser 
 
 ## 6. Contenido administrable (Supabase)
 
-- `src/lib/contenido.js`: pide las tablas `libros`, `recursos` y `talleres` y las organiza para las secciones. No depende de Vite: también lo usan los scripts de Node.
-- `src/hooks/useContenido.js`: arranca con la copia del build (`src/data/contenido.json`, generada por `scripts/fetch-content.js`) y después pide lo último a Supabase en el navegador.
-- `src/data/contenido.base.json`: respaldo para cuando Supabase no está configurado o no responde.
+El panel de edición es **otro proyecto** (repo privado `sembrarlapalabra-admin`, en Netlify). Ahí están también el esquema de la base (`supabase/`), el keep-alive y la guía de puesta en marcha. Este repo solo **lee** el contenido, y únicamente durante el build:
+
+- `scripts/fetch-content.js` (corre antes de `dev` y `build`): baja las tablas `libros`, `recursos` y `talleres` a `src/data/contenido.json`. Las imágenes subidas desde el panel se copian a `public/img/panel/`, así la página no tiene URLs de Supabase.
+- `scripts/supabase.js`: la consulta a Supabase. Solo la usa Node. Las variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` no llevan el prefijo `VITE_`, así que nunca llegan al JavaScript del navegador.
+- `src/lib/contenido.js` y `src/hooks/useContenido.js`: organizan esos datos para las secciones. **El navegador no consulta la base.**
+- `src/data/contenido.base.json`: respaldo para cuando Supabase no está configurado o no responde (`npm run contenido:respaldo` lo actualiza; commiteá también `public/img/panel/`).
 - `src/lib/iconos.js`: íconos elegibles desde el panel. La base guarda la clave, o la URL de una imagen.
-- `supabase/schema.sql` y `supabase/seed.sql`: tablas, permisos (RLS), Storage, keep-alive y carga inicial.
-- `admin/`: panel de administración. Es otra app de Vite, con login de Supabase, y se publica como otro Static Site en Render.
-- `.github/workflows/supabase-keepalive.yml` y `scripts/keepalive.js`: escriben en Supabase dos veces por semana para que el proyecto gratis no se pause.
+- Al guardar en el panel, Supabase llama al Deploy Hook de Render y el sitio se reconstruye solo (2 o 3 minutos).

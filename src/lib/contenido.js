@@ -1,50 +1,12 @@
 /**
  * Contenido administrable: libros, recursos de Google Drive y talleres.
  *
- * Vive en Supabase y se edita desde el panel (carpeta admin/).
- * - En el build, scripts/fetch-content.js lo baja a src/data/contenido.json
- *   para que el HTML prerenderizado lo incluya (SEO).
- * - En el navegador, useContenidoEnVivo() lo vuelve a pedir, así los cambios
- *   del panel se ven al instante sin esperar un deploy.
+ * Se carga desde el panel (proyecto aparte) a Supabase. El sitio NO habla con
+ * Supabase desde el navegador: scripts/fetch-content.js lo baja durante el build
+ * a src/data/contenido.json y acá solo se ordena para las secciones.
  *
  * Este archivo no importa nada de Vite ni de React: también lo usa Node.
  */
-
-export const COLUMNAS = {
-  libros: 'id,seccion,titulo,autor,descripcion,tapa_url,mercadolibre_url,enlace_url,enlace_texto,orden',
-  recursos: 'id,seccion,titulo,descripcion,archivos,icono,orden',
-  talleres: 'id,tipo,titulo,descripcion,foto_url,propuesta_url,propuesta_label,orden',
-};
-
-/**
- * Cabeceras para la API REST de Supabase. Sirve tanto la publishable key
- * nueva (sb_publishable_…) como la anon key vieja (un JWT que empieza con eyJ).
- */
-export const cabecerasSupabase = (key) =>
-  key.startsWith('eyJ') ? { apikey: key, Authorization: `Bearer ${key}` } : { apikey: key };
-
-/** Pide las tres tablas (solo lo visible, ya ordenado). Devuelve las filas tal cual. */
-export async function pedirContenido({ url, key, timeoutMs = 8000 }) {
-  const base = url.replace(/\/+$/, '');
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    const tablas = await Promise.all(
-      Object.entries(COLUMNAS).map(async ([tabla, columnas]) => {
-        const res = await fetch(
-          `${base}/rest/v1/${tabla}?select=${columnas}&visible=eq.true&order=orden.asc,id.asc`,
-          { headers: cabecerasSupabase(key), signal: controller.signal }
-        );
-        if (!res.ok) throw new Error(`${tabla}: HTTP ${res.status} ${await res.text()}`);
-        return [tabla, await res.json()];
-      })
-    );
-    return Object.fromEntries(tablas);
-  } finally {
-    clearTimeout(timer);
-  }
-}
 
 const opcional = (v) => (v === undefined || v === null || v === '' ? undefined : v);
 const ordenar = (filas) => [...filas].sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0) || a.id - b.id);
@@ -57,6 +19,10 @@ const aLibro = (f) => ({
   tapa: f.tapa_url,
   mercadoLibreUrl: opcional(f.mercadolibre_url),
   enlaceExterno: f.enlace_url ? { url: f.enlace_url, texto: f.enlace_texto || 'Ver aquí' } : undefined,
+  // Solo los usa el libro destacado de Inclusión.
+  sobreAutor: opcional(f.sobre_autor),
+  muestraUrl: opcional(f.muestra_url),
+  entrevistaUrl: opcional(f.entrevista_url),
 });
 
 const aRecurso = (f) => {
@@ -84,7 +50,7 @@ const aTaller = (f) => ({
   propuestaLabel: opcional(f.propuesta_label),
 });
 
-/** Convierte las filas de Supabase en lo que necesitan las secciones del sitio. */
+/** Convierte las filas de la base en lo que necesitan las secciones del sitio. */
 export function organizar({ libros = [], recursos = [], talleres = [] }) {
   const librosDe = (seccion) => ordenar(libros.filter((f) => f.seccion === seccion)).map(aLibro);
   const recursosDe = (seccion) =>
@@ -95,6 +61,8 @@ export function organizar({ libros = [], recursos = [], talleres = [] }) {
 
   return {
     libros: {
+      // Inclusión muestra un solo libro grande: el primero de la lista.
+      inclusion: librosDe('inclusion')[0],
       destacados: librosDe('destacados'),
       otros: librosDe('otros'),
       ninos: librosDe('ninos'),

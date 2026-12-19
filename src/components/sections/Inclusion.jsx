@@ -10,14 +10,13 @@ import {
 import ResourceCard from '../common/ResourceCard';
 import Button from '../common/Button';
 import SectionHeader from '../common/SectionHeader';
-import { inclusionData } from '../../data/inclusionData';
 import { useContenido } from '../../hooks/useContenido';
-import { getDrivePreviewUrl } from '../../utils/driveHelpers';
 import './Inclusion.css';
 
 const Inclusion = () => {
-  const { libro } = inclusionData;
-  const recursosInclusionData = useContenido().recursos.inclusion;
+  const { libros, recursos } = useContenido();
+  const libro = libros.inclusion;
+  const recursosInclusionData = recursos.inclusion;
 
   return (
     <section className="inclusion-section" id="inclusion">
@@ -29,7 +28,8 @@ const Inclusion = () => {
           intro="Herramientas para que cada niño pueda participar, comprender y crecer en la fe dentro de la clase bíblica."
         />
 
-        {/* Libro Principal */}
+        {/* Libro Principal (se carga desde el panel: Libros → Inclusión) */}
+        {libro && (
         <div className="libro-destacado reveal">
           <div className="libro-destacado-image">
             <div className="libro-destacado-blob" aria-hidden="true" />
@@ -46,41 +46,42 @@ const Inclusion = () => {
               </span>
               <div>
                 <h4>Reseña</h4>
-                <p>{libro.resena}</p>
+                <p>{libro.descripcion}</p>
               </div>
             </div>
 
+            {libro.sobreAutor && (
             <div className="libro-destacado-info">
               <span className="libro-destacado-info-icon">
                 <LuPenLine aria-hidden="true" />
               </span>
               <div>
                 <h4>Sobre la Autora</h4>
-                <p>{libro.sobreLaAutora}</p>
+                <p>{libro.sobreAutor}</p>
               </div>
             </div>
+            )}
 
             <div className="libro-destacado-actions">
-              <Button
-                variant="primary"
-                icon={LuBookOpen}
-                href={getDrivePreviewUrl(libro.capitulosMuestra.fileId)}
-              >
-                Ver Capítulos de Muestra
-              </Button>
-              <Button variant="secondary" icon={LuShoppingBag} href={libro.mercadoLibreUrl}>
-                Comprar
-              </Button>
-              <Button
-                variant="outline"
-                icon={LuPlay}
-                href="https://www.instagram.com/reel/DUqGJxVEZqJ/?igsh=MTZiMTJoYXRsM2h6eQ%3D%3D"
-              >
-                Ver entrevista
-              </Button>
+              {libro.muestraUrl && (
+                <Button variant="primary" icon={LuBookOpen} href={libro.muestraUrl}>
+                  Ver Capítulos de Muestra
+                </Button>
+              )}
+              {libro.mercadoLibreUrl && (
+                <Button variant="secondary" icon={LuShoppingBag} href={libro.mercadoLibreUrl}>
+                  Comprar
+                </Button>
+              )}
+              {libro.entrevistaUrl && (
+                <Button variant="outline" icon={LuPlay} href={libro.entrevistaUrl}>
+                  Ver entrevista
+                </Button>
+              )}
             </div>
           </div>
         </div>
+        )}
 
         {/* Recursos para Inclusión */}
         <div className="recursos-inclusion" id="inclusion-recursos">

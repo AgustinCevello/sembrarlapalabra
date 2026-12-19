@@ -10,14 +10,11 @@ import TalleresYCapacitaciones from './components/sections/TalleresYCapacitacion
 import Contacto from './components/sections/Contacto';
 import Footer from './components/Footer/Footer';
 import useReveal from './hooks/useReveal';
-import { ContenidoContext, useContenidoEnVivo } from './hooks/useContenido';
 import './App.css';
 
 function App() {
   const [showTop, setShowTop] = useState(false);
-  const contenido = useContenidoEnVivo();
-  // Si llega contenido nuevo de Supabase, las tarjetas nuevas también tienen que aparecer.
-  useReveal(contenido);
+  useReveal();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 900);
@@ -26,7 +23,6 @@ function App() {
   }, []);
 
   return (
-    <ContenidoContext.Provider value={contenido}>
     <div className="App">
       <Navbar />
       <main>
@@ -50,7 +46,6 @@ function App() {
         <LuArrowUp aria-hidden="true" />
       </button>
     </div>
-    </ContenidoContext.Provider>
   );
 }
 

@@ -105,7 +105,7 @@ const Inclusion = () => {
                 icono={recurso.icono}
                 titulo={recurso.titulo}
                 descripcion={recurso.descripcion}
-                fileId={recurso.fileId}
+                documento={recurso.documento}
                 archivos={recurso.archivos}
               />
             ))}

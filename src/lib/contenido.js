@@ -1,5 +1,5 @@
 /**
- * Contenido administrable: libros, recursos de Google Drive y talleres.
+ * Contenido administrable: libros, recursos (PDF) y talleres.
  *
  * Se carga desde el panel (proyecto aparte) a Supabase. El sitio NO habla con
  * Supabase desde el navegador: scripts/fetch-content.js lo baja durante el build
@@ -26,15 +26,16 @@ const aLibro = (f) => ({
 });
 
 const aRecurso = (f) => {
+  // Cada archivo es un PDF propio ({ url }, ya copiado a /docs) o uno de Drive ({ fileId }).
   const archivos = (Array.isArray(f.archivos) ? f.archivos : [])
-    .filter((a) => a && a.fileId)
-    .map((a) => ({ label: a.label || '', fileId: a.fileId }));
+    .filter((a) => a && (a.url || a.fileId))
+    .map((a) => (a.url ? { label: a.label || '', url: a.url } : { label: a.label || '', fileId: a.fileId }));
   return {
     id: f.id,
     titulo: f.titulo,
     descripcion: opcional(f.descripcion),
     icono: opcional(f.icono),
-    fileId: archivos[0]?.fileId,
+    documento: archivos[0],
     // Con un solo archivo la tarjeta muestra "PDF"; con varios, un selector de versiones.
     archivos: archivos.length > 1 ? archivos : undefined,
   };
@@ -56,7 +57,7 @@ export function organizar({ libros = [], recursos = [], talleres = [] }) {
   const recursosDe = (seccion) =>
     ordenar(recursos.filter((f) => f.seccion === seccion))
       .map(aRecurso)
-      .filter((r) => r.fileId); // sin archivo no hay nada que mostrar
+      .filter((r) => r.documento); // sin archivo no hay nada que mostrar
   const talleresDe = (tipo) => ordenar(talleres.filter((f) => f.tipo === tipo)).map(aTaller);
 
   return {

@@ -14,7 +14,7 @@ import { jovenesData } from '../../data/jovenesData';
 import { useContenido } from '../../hooks/useContenido';
 import { esImagen } from '../../lib/iconos';
 import Icono from '../common/Icono';
-import { getDrivePreviewUrl, getDriveDownloadUrl } from '../../utils/driveHelpers';
+import { abrirDocumento, descargaProps, verUrl } from '../../utils/documentos';
 import './Jovenes.css';
 
 const Jovenes = () => {
@@ -64,7 +64,7 @@ const Jovenes = () => {
                 icono={personaje.icono}
                 titulo={personaje.titulo}
                 descripcion={personaje.descripcion}
-                fileId={personaje.fileId}
+                documento={personaje.documento}
                 archivos={personaje.archivos}
               />
             ))}
@@ -104,11 +104,16 @@ const Jovenes = () => {
                 <h4 className="problematica-nombre">{tema.titulo}</h4>
 
                 <div className="problematica-actions">
-                  <Button variant="primary" size="sm" icon={LuEye} onClick={() => setSelectedTema(tema)}>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    icon={LuEye}
+                    onClick={() => abrirDocumento(tema.documento, () => setSelectedTema(tema))}
+                  >
                     Ver documento
                   </Button>
                   <a
-                    href={getDriveDownloadUrl(tema.fileId)}
+                    {...descargaProps(tema.documento, tema.titulo)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="icon-btn"
@@ -131,14 +136,14 @@ const Jovenes = () => {
         title={selectedTema?.titulo}
         footer={
           selectedTema && (
-            <Button variant="primary" icon={LuDownload} href={getDriveDownloadUrl(selectedTema.fileId)}>
+            <Button variant="primary" icon={LuDownload} {...descargaProps(selectedTema.documento, selectedTema.titulo)}>
               Descargar PDF
             </Button>
           )
         }
       >
         {selectedTema && (
-          <iframe src={getDrivePreviewUrl(selectedTema.fileId)} title={selectedTema.titulo} allow="autoplay" />
+          <iframe src={verUrl(selectedTema.documento)} title={selectedTema.titulo} allow="autoplay" />
         )}
       </Modal>
     </section>

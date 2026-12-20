@@ -15,8 +15,9 @@ dist-ssr
 
 # Se genera antes de dev/build desde Supabase (ver scripts/fetch-content.js)
 src/data/contenido.json
-# Los PDF del panel: se bajan de Supabase en cada build
+# Los PDF y las imágenes del panel: se bajan de Supabase en cada build
 public/docs/
+public/img/panel/
 
 # Editor directories and files
 .vscode/*
